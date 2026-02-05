@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Campus Connect — Map</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Campus Connect <span class="badge-gold">UNAM</span></h1>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="map.html">Map</a>
+        <a href="tips.html">Tips</a>
+        <a href="events.html">Events</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>UNAM Main Campus Map</h2>
+    <p>Use this interactive map to find key campus locations. Click on a location button below to zoom directly to that spot.</p>
+    <div class="card">
+      <iframe id="mapIframe"
+        src="https://www.google.com/maps?q=340+Mandume+Ndemufayo+Avenue,+Pioneerspark,+Windhoek,+Namibia&output=embed"
+        width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <h3>Key Locations</h3>
+    <div class="location-buttons">
+      <button onclick="goToLocation('Administration Building, 340 Mandume Ndemufayo Avenue, Pioneerspark, Windhoek, Namibia')">Administration Building</button>
+      <button onclick="goToLocation('Main Library, 340 Mandume Ndemufayo Avenue, Pioneerspark, Windhoek, Namibia')">Main Library</button>
+      <button onclick="goToLocation('Student Services, 340 Mandume Ndemufayo Avenue, Pioneerspark, Windhoek, Namibia')">Student Services</button>
+      <button onclick="goToLocation('Medical Centre, 340 Mandume Ndemufayo Avenue, Pioneerspark, Windhoek, Namibia')">Medical Centre</button>
+      <button onclick="goToLocation('Campus Cafeteria, 340 Mandume Ndemufayo Avenue, Pioneerspark, Windhoek, Namibia')">Campus Cafeteria</button>
+      <button onclick="goToLocation('Sport Facilities, 340 Mandume Ndemufayo Avenue, Pioneerspark, Windhoek, Namibia')">Sport Facilities</button>
+      <button onclick="goToLocation('Parking Areas, 340 Mandume Ndemufayo Avenue, Pioneerspark, Windhoek, Namibia')">Parking Areas</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>Built for UNAM students — <a href="https://www.unam.edu.na/">University of Namibia</a></div>
+      <div><a href="contact.html">Contact us</a> · <a href="about.html">Project charter</a></div>
+    </div>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    function goToLocation(query) {
+      const iframe = document.getElementById('mapIframe');
+      const encodedQuery = encodeURIComponent(query);
+      iframe.src = `https://www.google.com/maps?q=${encodedQuery}&output=embed`;
+    }
+    // Check for query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const q = urlParams.get('q');
+    if(q){
+      goToLocation(q);
+    }
+  </script>
+</body>
+</html>
